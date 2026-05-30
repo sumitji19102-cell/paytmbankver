@@ -1,65 +1,169 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useEffect, useState } from "react";
+import { GoArrowLeft } from "react-icons/go";
+
+export default function PaymentRequestUI() {
+  const [name, setName] = useState("Chetan Sharma");
+  const [upiId, setUpiId] = useState("8529112775@ikwik");
+
+  // Random pastel background colors
+  const colors = [
+    "#eedcf2", // light purple
+    "#fff4cc", // light yellow
+    "#dff7df", // light green
+    "#ffdede", // light red
+    "#dff3ff", // light blue
+    "#ffe9d6", // peach
+  ];
+
+  const textColors = [
+    "#91449d",
+    "#c49b00",
+    "#2f9b57",
+    "#d14b4b",
+    "#3578c9",
+    "#d47b2f",
+  ];
+
+  const [bgColor, setBgColor] = useState(colors[0]);
+  const [textColor, setTextColor] = useState(textColors[0]);
+
+  // Change color automatically every 4 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const randomIndex = Math.floor(Math.random() * colors.length);
+
+      setBgColor(colors[randomIndex]);
+      setTextColor(textColors[randomIndex]);
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // initials generate
+  const initials = name
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <div
+      className="min-h-screen w-full bg-[#efefef] overflow-y-auto"
+      style={{ fontFamily: "'Poppins', sans-serif" }}
+    >
+      
+      {/* Back Arrow */}
+      <div className="pt-14 px-3">
+        <button>
+          <GoArrowLeft className="text-[#3d3d3d] text-[27px]" />
+        </button>
+      </div>
+
+      {/* Card Wrapper */}
+      <div className="flex justify-center mt-[330px] px-3">
+        
+        <div className="relative w-full max-w-[760px] bg-[#f8f8f8] rounded-[18px] px-5 pt-[62px] pb-5">
+          
+          {/* Top Circle */}
+          <div className="absolute left-1/2 -translate-x-1/2 -top-[40px]">
+            <div
+              className="w-[82px] h-[82px] rounded-full border-[4px] border-[#ececec] flex items-center justify-center transition-all duration-700"
+              style={{
+                backgroundColor: bgColor,
+              }}
+            >
+              
+              <span
+                className="text-[20px] font-[700] tracking-[0.5px] transition-all duration-700"
+                style={{
+                  color: textColor,
+                  fontFamily: "'Poppins', sans-serif",
+                }}
+              >
+                {initials}
+              </span>
+            </div>
+          </div>
+
+          {/* UPI ID */}
+          <h1
+            className="text-center text-[18px] leading-none tracking-wide font-[700] text-[#171717] break-all"
+            style={{ fontFamily: "'Poppins', sans-serif" }}
+          >
+            {upiId}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+          {/* Business Box */}
+          <div className="mt-3 bg-[#eef2f6] rounded-[18px] py-3 px-4">
+  
+  <p
+    className="text-center text-[17px] tracking-wide text-[#787878] font-[400] leading-none"
+    style={{ fontFamily: "'Poppins', sans-serif" }}
+  >
+    Bank Verified Name
+  </p>
+
+  <div className="flex items-center justify-center gap-1 mt-1 flex-wrap">
+    
+    <h2
+      className="tracking-wide text-[18px] font-[500] text-[#1d1d1d] leading-none break-words"
+      style={{ fontFamily: "'Poppins', sans-serif" }}
+    >
+      {name}
+    </h2>
+
+    {/* Blue Tick */}
+    <img
+      src="https://i.ibb.co/21W7sJmC/verify.png"
+      alt="verified"
+      className="w-[13px] h-[18px] object-contain"
+    />
+    
+  </div>
+</div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      {/* Bottom Text */}
+      <div className="px-8 mt-3 flex justify-center">
+        <p
+          className="max-w-[760px] text-center text-[#3f3f3f] text-[13px] leading-[15px] font-[500]"
+          style={{ fontFamily: "'Poppins', sans-serif" }}
+        >
+          This merchant receives money through payment requests. To pay again,
+          please visit their app/website.
+        </p>
+      </div>
+
+      {/* Bottom Inputs */}
+      <div className="mt-[500px] px-5 pb-10">
+        
+        <div className="max-w-[760px] mx-auto flex flex-col gap-4">
+          
+          {/* Name Input */}
+          <input
+            type="text"
+            placeholder="Enter Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            style={{ fontFamily: "'Poppins', sans-serif" }}
+            className="w-full h-[56px] rounded-[18px] px-5 text-[16px] font-[500] bg-white outline-none border border-[#dcdcdc]"
+          />
+
+          {/* UPI Input */}
+          <input
+            type="text"
+            placeholder="Enter UPI ID"
+            value={upiId}
+            onChange={(e) => setUpiId(e.target.value)}
+            style={{ fontFamily: "'Poppins', sans-serif" }}
+            className="w-full h-[56px] rounded-[18px] px-5 text-[16px] font-[500] bg-white outline-none border border-[#dcdcdc]"
+          />
         </div>
-      </main>
+      </div>
     </div>
   );
 }
